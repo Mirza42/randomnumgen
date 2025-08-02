@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using the Inter font, a clean and modern choice */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+    <!-- Main container for the app, centered on the screen -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center">
+        <!-- Main heading -->
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6">
+            🎲 Random Number Generator
+        </h1>
+
+        <!-- Description text -->
+        <p class="text-slate-600 mb-6">
+            Enter a maximum number below, then click the button to get a random number between 1 and your maximum.
+        </p>
+
+        <!-- Input field for the user to enter the max number -->
+        <div class="mb-6">
+            <label for="maxNumber" class="block text-slate-700 font-semibold mb-2 text-left">
+                Maximum Number:
+            </label>
+            <input
+                type="number"
+                id="maxNumber"
+                min="1"
+                value="100"
+                class="w-full p-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                placeholder="e.g., 100"
+            >
+        </div>
+
+        <!-- Button to generate the random number -->
+        <button
+            id="generateBtn"
+            class="w-full py-3 px-6 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-200"
+        >
+            Generate
+        </button>
+
+        <!-- Container to display the result -->
+        <div class="mt-8 p-6 bg-blue-50 rounded-lg border-2 border-blue-200">
+            <p class="text-blue-800 text-lg font-medium">Your random number is:</p>
+            <p id="result" class="text-6xl font-extrabold text-blue-600 mt-2">?</p>
+        </div>
+    </div>
+
+    <script>
+        // Get references to the HTML elements
+        const maxNumberInput = document.getElementById('maxNumber');
+        const generateButton = document.getElementById('generateBtn');
+        const resultDisplay = document.getElementById('result');
+
+        // Add a click event listener to the button
+        generateButton.addEventListener('click', () => {
+            // Get the value from the input and parse it to an integer
+            let max = parseInt(maxNumberInput.value, 10);
+
+            // Validate the input. If it's not a number or less than 1, set a default.
+            if (isNaN(max) || max < 1) {
+                max = 100; // Default to 100 if input is invalid
+                maxNumberInput.value = 100; // Update the input field to reflect the default
+            }
+
+            // Generate a random number between 1 and the maximum (inclusive)
+            // Math.random() generates a number between 0 (inclusive) and 1 (exclusive)
+            // Multiplying by 'max' gives a number between 0 and 'max'
+            // Math.floor() rounds it down to the nearest whole number (0 to max-1)
+            // Adding 1 shifts the range to be between 1 and 'max'
+            const randomNumber = Math.floor(Math.random() * max) + 1;
+
+            // Update the text content of the result element with the new number
+            resultDisplay.textContent = randomNumber;
+        });
+    </script>
+</body>
+</html>
